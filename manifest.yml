@@ -1,0 +1,24 @@
+# See https://developer.atlassian.com/platform/forge/manifest-reference/
+# NOTE: app.id is a placeholder. Run `forge register` (with your own Atlassian
+# account) to generate the real app id, then replace it here.
+modules:
+  jira:issuePanel:
+    - key: shipsignal-panel
+      function: main
+      title: ShipSignal
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: main
+      handler: index.run
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  name: shipsignal
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+  content:
+    styles:
+      - 'unsafe-inline'
